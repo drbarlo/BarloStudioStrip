@@ -2,6 +2,7 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
+#include <array>
 #include <memory>
 
 class Strip69LookAndFeel : public juce::LookAndFeel_V4

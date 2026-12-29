@@ -569,12 +569,12 @@ void BarloStudioStrip69AudioProcessorEditor::drawAnalogVuMeter (juce::Graphics& 
     g.setColour (juce::Colour (0xff3d3424));
     g.setFont (juce::Font (juce::FontOptions (11.5f, juce::Font::bold)));
     const juce::String vuTitle = (vuMode == 0) ? "GR (dB)" : ((vuMode == 1) ? "OUT VU" : "IN VU");
-    g.drawText (vuTitle, face.getX(), face.getBottom() - 34.0f, face.getWidth(), 16.0f, juce::Justification::centred);
+    g.drawText (vuTitle, juce::Rectangle<float> (face.getX(), face.getBottom() - 34.0f, face.getWidth(), 16.0f), juce::Justification::centred);
 
     // Live numeric readout in corner
     g.setFont (juce::Font (juce::FontOptions (9.5f, juce::Font::bold)));
     const juce::String numTxt = juce::String (vuNeedleDb, 1) + " dB";
-    g.drawText (numTxt, face.getX() + 6.0f, face.getBottom() - 18.0f, 64.0f, 14.0f, juce::Justification::centredLeft);
+    g.drawText (numTxt, juce::Rectangle<float> (face.getX() + 6.0f, face.getBottom() - 18.0f, 64.0f, 14.0f), juce::Justification::centredLeft);
 
     // Clipped Needle Drawing inside face
     {
@@ -600,7 +600,7 @@ void BarloStudioStrip69AudioProcessorEditor::drawAnalogVuMeter (juce::Graphics& 
     juce::ColourGradient glass (juce::Colours::white.withAlpha (0.22f), face.getX(), face.getY(),
                                 juce::Colours::white.withAlpha (0.0f), face.getX(), face.getY() + 26.0f, false);
     g.setGradientFill (glass);
-    g.fillRoundedRectangle (face.removeFromTop (28.0f), 4.0f);
+    g.fillRoundedRectangle (face.withHeight (28.0f), 4.0f);
 }
 
 void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
@@ -693,10 +693,10 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
                                 : ((preModel == 1) ? "LUSTRAPHONE + 2128 GRIND" : "T1454 + M6 LO1166 BLOOM");
     g.setFont (juce::Font (juce::FontOptions (9.8f, juce::Font::bold)));
     g.setColour (juce::Colour (0xfff6e2b8).withAlpha (preAlpha));
-    g.drawText (preSpec1, preBox.getX(), preBox.getY() + 4.0f, preBox.getWidth(), 14.0f, juce::Justification::centred);
+    g.drawText (preSpec1, juce::Rectangle<float> (preBox.getX(), preBox.getY() + 4.0f, preBox.getWidth(), 14.0f), juce::Justification::centred);
     g.setFont (juce::Font (juce::FontOptions (8.9f, juce::Font::bold)));
     g.setColour (juce::Colour (0xff9da5b2).withAlpha (preAlpha));
-    g.drawText (preSpec2, preBox.getX(), preBox.getY() + 19.0f, preBox.getWidth(), 14.0f, juce::Justification::centred);
+    g.drawText (preSpec2, juce::Rectangle<float> (preBox.getX(), preBox.getY() + 19.0f, preBox.getWidth(), 14.0f), juce::Justification::centred);
 
     // --- BAY 2 LABELS & READOUT ---
     const float eqAlpha = eqIn ? 1.0f : 0.40f;
@@ -742,12 +742,12 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
                                   : ((mDb < -0.5f) ? "MID TROUGH (WIDE PASSIVE CUT)" : "MID FLAT (UNITY BYPASS)");
     g.setFont (juce::Font (juce::FontOptions (9.6f, juce::Font::bold)));
     g.setColour (juce::Colour (0xfff6e2b8).withAlpha (eqAlpha));
-    g.drawText ("HELIOS PASSIVE LC TOPOLOGY (CONTINUOUS)", eqBox.getX(), eqBox.getY() + 7.0f, eqBox.getWidth(), 14.0f, juce::Justification::centred);
+    g.drawText ("HELIOS PASSIVE LC TOPOLOGY (CONTINUOUS)", juce::Rectangle<float> (eqBox.getX(), eqBox.getY() + 7.0f, eqBox.getWidth(), 14.0f), juce::Justification::centred);
     g.setFont (juce::Font (juce::FontOptions (9.0f, juce::Font::bold)));
     g.setColour (juce::Colour (0xffffc66d).withAlpha (eqAlpha));
-    g.drawText (midModeTxt, eqBox.getX(), eqBox.getY() + 24.0f, eqBox.getWidth(), 14.0f, juce::Justification::centred);
+    g.drawText (midModeTxt, juce::Rectangle<float> (eqBox.getX(), eqBox.getY() + 24.0f, eqBox.getWidth(), 14.0f), juce::Justification::centred);
     g.setColour (juce::Colour (0xff9da5b2).withAlpha (eqAlpha));
-    g.drawText ("ZERO CRAMPING 10 kHz SHELF  |  ZERO GAIN CHOKE", eqBox.getX(), eqBox.getY() + 39.0f, eqBox.getWidth(), 14.0f, juce::Justification::centred);
+    g.drawText ("ZERO CRAMPING 10 kHz SHELF  |  ZERO GAIN CHOKE", juce::Rectangle<float> (eqBox.getX(), eqBox.getY() + 39.0f, eqBox.getWidth(), 14.0f), juce::Justification::centred);
 
     // --- BAY 3: ANALOG VU METER & DYNAMICS LABELS ---
     drawAnalogVuMeter (g, juce::Rectangle<float> (558.0f, 142.0f, 282.0f, 112.0f));
@@ -772,11 +772,11 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
     g.setFont (juce::Font (juce::FontOptions (9.6f, juce::Font::bold)));
     g.setColour (juce::Colour (0xfff6e2b8).withAlpha (dynAlpha));
     g.drawText (dynMode == 0 ? "UREI LA-3A  (STEREO-LINKED)" : "GREEN VARI-MU  (436B / RS124)",
-                dynBox.getX(), dynBox.getY() + 4.0f, dynBox.getWidth(), 14.0f, juce::Justification::centred);
+                juce::Rectangle<float> (dynBox.getX(), dynBox.getY() + 4.0f, dynBox.getWidth(), 14.0f), juce::Justification::centred);
     g.setFont (juce::Font (juce::FontOptions (8.9f, juce::Font::bold)));
     g.setColour (juce::Colour (0xff9da5b2).withAlpha (dynAlpha));
     g.drawText (dynMode == 0 ? "T4B DUAL-RELEASE OPTO + B11148 IRON" : "6BC8 TUBE LIMITING AMP + 90Hz SC HPF",
-                dynBox.getX(), dynBox.getY() + 19.0f, dynBox.getWidth(), 14.0f, juce::Justification::centred);
+                juce::Rectangle<float> (dynBox.getX(), dynBox.getY() + 19.0f, dynBox.getWidth(), 14.0f), juce::Justification::centred);
 
     // --- BAY 4: MASTER OUTPUT READOUT & PEAK LED ---
     const float outDbVal = apvts.getRawParameterValue ("outDb")->load();
