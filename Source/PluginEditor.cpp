@@ -629,7 +629,7 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
 
     g.setColour (juce::Colour (0xfff7e3b2));
     g.setFont (juce::Font (juce::FontOptions (16.5f, juce::Font::bold)));
-    g.drawText ("DR. BARLO  STUDIO STRIP 69", 28, 14, 340, 40, juce::Justification::centredLeft);
+    g.drawText ("DR. BARLO  STUDIO STRIP 69  v1.1", 28, 14, 340, 40, juce::Justification::centredLeft);
 
     g.setColour (juce::Colour (0xff9aa2af));
     g.setFont (juce::Font (juce::FontOptions (10.2f, juce::Font::bold)));
@@ -689,8 +689,8 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
     g.drawRoundedRectangle (preBox, 5.0f, 1.0f);
     const juce::String preSpec1 = (preModel == 0) ? "TELEFUNKEN V376"
                                 : ((preModel == 1) ? "HELIOS TYPE 69" : "NEVE 1073 CLASS-A");
-    const juce::String preSpec2 = (preModel == 0) ? "HAUFE IRON / 24V CLEAN"
-                                : ((preModel == 1) ? "LUSTRAPHONE + 2128 GRIND" : "T1454 + M6 LO1166 BLOOM");
+    const juce::String preSpec2 = (preModel == 0) ? "HAUFE HYST IRON / 24V CLEAN"
+                                : ((preModel == 1) ? "LUSTRAPHONE HYST + 2128 SLEW" : "T1454 + M6 LO1166 HYSTERESIS");
     g.setFont (juce::Font (juce::FontOptions (9.8f, juce::Font::bold)));
     g.setColour (juce::Colour (0xfff6e2b8).withAlpha (preAlpha));
     g.drawText (preSpec1, juce::Rectangle<float> (preBox.getX(), preBox.getY() + 4.0f, preBox.getWidth(), 14.0f), juce::Justification::centred);
@@ -775,7 +775,7 @@ void BarloStudioStrip69AudioProcessorEditor::paint (juce::Graphics& g)
                 juce::Rectangle<float> (dynBox.getX(), dynBox.getY() + 4.0f, dynBox.getWidth(), 14.0f), juce::Justification::centred);
     g.setFont (juce::Font (juce::FontOptions (8.9f, juce::Font::bold)));
     g.setColour (juce::Colour (0xff9da5b2).withAlpha (dynAlpha));
-    g.drawText (dynMode == 0 ? "T4B DUAL-RELEASE OPTO + B11148 IRON" : "6BC8 TUBE LIMITING AMP + 90Hz SC HPF",
+    g.drawText (dynMode == 0 ? "T4B OPTO + B11148 HYST IRON" : "6BC8 VARI-MU GRIT + CV THUMP + HYST IRON",
                 juce::Rectangle<float> (dynBox.getX(), dynBox.getY() + 19.0f, dynBox.getWidth(), 14.0f), juce::Justification::centred);
 
     // --- BAY 4: MASTER OUTPUT READOUT & PEAK LED ---
